@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MolTech Creatives | Design, Print, Web & Motion Studio, Nairobi</title>
+<meta name="description" content="MolTech Creatives is a design, print, web and motion studio in Nairobi. Posters, branding, websites, social media and video.">
+<meta name="theme-color" content="#d9372f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1ebdd;--ink:#141414;--red:#d9372f;--blue:#2447e8;--yel:#ffd23f;--cy:#00b7e8;--mg:#e6007e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.16;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.mono{font:500 13px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.big{font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.wrap{width:min(1240px,92%);margin:auto}
+section{padding:110px 0}
+.fine,.fine *{cursor:none!important}
+
+/* preloader: four ink plates slide away */
+.pre{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:repeat(4,1fr);animation:gone 0s 1.9s forwards}
+.pre i{transform:translateX(0);animation:plate .8s cubic-bezier(.7,0,.2,1) forwards}
+.pre i:nth-child(1){background:var(--cy);animation-delay:.9s}.pre i:nth-child(2){background:var(--mg);animation-delay:1s}
+.pre i:nth-child(3){background:var(--yel);animation-delay:1.1s}.pre i:nth-child(4){background:var(--ink);animation-delay:1.2s}
+.pre b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(60px,14vw,180px);color:var(--paper);mix-blend-mode:difference;animation:fade .3s .75s forwards}
+@keyframes plate{to{transform:translateX(101%)}}@keyframes fade{to{opacity:0}}@keyframes gone{to{visibility:hidden}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;z-index:300;mix-blend-mode:difference;display:none}
+.fine .cur{display:block}
+.cur::before,.cur::after{content:"";position:absolute;background:#fff}
+.cur::before{left:50%;top:0;bottom:0;width:2px;margin-left:-1px}
+.cur::after{top:50%;left:0;right:0;height:2px;margin-top:-1px}
+.cur i{position:absolute;inset:12px;border:2px solid #fff;border-radius:50%;transition:.3s}
+.cur.on i{inset:-4px;background:#fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo img{height:44px;width:auto;transition:transform .3s}.logo:hover img{transform:rotate(-2deg) scale(1.04)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav li a{position:relative}
+nav li a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:.3s}
+nav li a:hover::after{transform:scaleX(1)}
+.pill{border:2px solid var(--ink);padding:8px 18px;border-radius:99px;transition:.25s}
+.pill:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:860px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:50px 0 80px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.dots{position:absolute;right:-40px;top:20px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--red) 2.4px,transparent 3px) 0 0/14px 14px;-webkit-mask:radial-gradient(circle,#000 0,transparent 70%);mask:radial-gradient(circle,#000 0,transparent 70%);opacity:.55;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:clamp(78px,12.6vw,190px);--dx:6;--dy:3;position:relative}
+h1 .ln{display:block;overflow:hidden;padding:.03em 0;text-shadow:calc(var(--dx)*1px) calc(var(--dy)*1px) 0 var(--cy),calc(var(--dx)*-1px) calc(var(--dy)*-1px) 0 var(--mg)}
+h1 .ch{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(1.7s + var(--i)*45ms);transition:transform .25s}
+h1 .ch:hover{transform:translateY(-8%) rotate(-6deg)!important;color:var(--red)}
+h1 .mv{color:var(--red)}
+h1 .mv .ch{animation:up .9s cubic-bezier(.2,.9,.2,1) forwards,wave 2.4s ease-in-out infinite;animation-delay:calc(1.7s + var(--i)*45ms),calc(3s + var(--i)*120ms)}
+@keyframes up{to{transform:none}}
+@keyframes wave{0%,100%{transform:none}50%{transform:translateY(-9%) skewX(-8deg)}}
+.hero p.sub{max-width:460px;margin:26px 0 30px;font-size:19px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;border:2px solid var(--ink);padding:15px 28px;font-weight:700;background:var(--yel);box-shadow:5px 5px 0 var(--ink);transition:.2s}
+.btn:hover{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.btn.alt{background:var(--paper)}
+.pile{position:relative;height:620px;touch-action:none}
+.pp{position:absolute;width:48%;background:#fff;padding:7px 7px 7px;box-shadow:8px 8px 0 var(--ink);transform:rotate(var(--r));transition:transform .3s,box-shadow .3s;user-select:none;touch-action:none}
+.pp img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--c);pointer-events:none;-webkit-user-drag:none}
+.pp.drag{transform:rotate(0) scale(1.05);box-shadow:16px 16px 0 var(--ink)}
+.hint{position:absolute;left:2%;bottom:2%;background:var(--yel);border:2px solid var(--ink);padding:6px 12px;transform:rotate(-4deg);z-index:0}
+.badge{position:absolute;right:2%;top:-2%;width:130px;height:130px;z-index:60;animation:spin 14s linear infinite}
+.badge text{font:700 12.5px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;fill:var(--ink)}
+.badge circle{fill:var(--yel);stroke:var(--ink);stroke-width:2}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.pile{height:520px}}
+
+/* marquee */
+.mqw{border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:14px 0}
+.mq{will-change:transform}
+.mq div{display:flex;gap:40px;width:max-content;font-size:clamp(28px,4vw,48px);animation:mq 26s linear infinite}
+.mq span::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:40px;background:var(--red);border-radius:50%}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.rv.in{opacity:1;transform:none;animation:wipe 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-10% -5% -10% -5%)}}
+h2{font-size:clamp(52px,9vw,128px)}
+.k{color:var(--red)}
+
+/* service rows */
+.rows{margin-top:56px;border-bottom:2px solid var(--ink)}
+.row{position:relative;display:grid;grid-template-columns:70px 1fr auto 60px;align-items:center;gap:20px;padding:24px 0;border-top:2px solid var(--ink);overflow:hidden;transition:padding .35s,color .35s}
+.row::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.6,0,.2,1);z-index:-1}
+.row{z-index:0}
+.row:hover{padding-left:28px;color:var(--cc,#fff)}
+.row:hover::before{transform:scaleY(1)}
+.row h3{font-size:clamp(38px,6.5vw,92px);font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.95}
+.row b{font-size:36px;transition:transform .35s}.row:hover b{transform:rotate(45deg) scale(1.2)}
+@media(max-width:760px){.row{grid-template-columns:40px 1fr 40px}.row .mono:nth-of-type(2){display:none}}
+
+/* print */
+.print{background:var(--blue);color:var(--paper);border-block:2px solid var(--ink)}
+.print .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.print .btn{color:var(--ink)}
+.stk{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.stk span{border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 16px;font-weight:700;box-shadow:4px 4px 0 var(--ink);transform:rotate(var(--r));transition:.25s}
+.stk span:hover{transform:rotate(0) translateY(-6px)}
+.flow{display:flex;gap:14px;flex-wrap:wrap}
+.flow div{flex:1;min-width:110px;border-top:3px solid var(--yel);padding-top:10px}
+.cmyk{position:relative;width:min(460px,90%);aspect-ratio:1;margin:auto}
+.cmyk i{position:absolute;width:56%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply;transition:transform 1.6s cubic-bezier(.2,.8,.2,1);background:radial-gradient(circle at 50% 50%,var(--c) 0 100%)}
+.cmyk i:nth-child(1){--c:var(--cy);left:0;top:0;transform:translate(-40%,-40%)}
+.cmyk i:nth-child(2){--c:var(--mg);right:0;top:0;transform:translate(40%,-40%)}
+.cmyk i:nth-child(3){--c:var(--yel);left:22%;bottom:0;transform:translate(0,50%)}
+.cmyk i:nth-child(4){--c:#222;left:22%;top:22%;width:56%;opacity:0;transition:opacity 1.6s .6s,transform 1.6s}
+.cmyk.in i{transform:none}.cmyk.in i:nth-child(4){opacity:.9;mix-blend-mode:normal;width:24%;left:38%;top:38%}
+.cmyk.in{animation:bob 6s 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(12deg) scale(1.04)}}
+.cmyk .mono{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);color:var(--paper);white-space:nowrap}
+@media(max-width:900px){.print .wrap{grid-template-columns:1fr}}
+
+/* work: pinned horizontal scroll */
+.hs{position:relative;padding:0}
+.hsi{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;gap:5vw;padding:0 6vw;width:max-content;align-items:center}
+.intro{width:min(560px,80vw);flex:none}
+.intro h2{margin-bottom:20px}
+.w{height:60vh;flex:none;position:relative;transform:rotate(var(--r));transition:transform .4s;background:var(--c);min-width:260px;border:7px solid #fff;box-shadow:10px 10px 0 var(--ink)}
+.w img{height:100%;width:auto;pointer-events:none}
+.w:hover{transform:rotate(0) translateY(-12px)}
+.w figcaption{position:absolute;left:-7px;top:100%;margin-top:22px;white-space:nowrap}
+.prog{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--ink);transform:scaleX(0);transform-origin:left;background:var(--red)}
+.arr{display:inline-block;animation:nudge 1s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translateX(14px)}}
+@media(max-width:800px){.hs{height:auto!important}.hsi{position:static;height:auto;overflow-x:auto;padding:70px 0 90px}.prog{display:none}.w{height:55vh}}
+
+/* pricing tags */
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:70px}
+.tg{position:relative;background:var(--c);color:var(--tc,var(--ink));border:0;padding:56px 24px 28px;clip-path:polygon(0 14%,14% 0,86% 0,100% 14%,100% 100%,0 100%);transform-origin:50% 0;animation:sw 4.5s ease-in-out infinite alternate;animation-delay:var(--d)}
+.tg::before{content:"";position:absolute;left:50%;top:14px;width:18px;height:18px;margin-left:-9px;background:var(--paper);border-radius:50%}
+.tg h3{font-size:30px;font-weight:900;font-stretch:70%;text-transform:uppercase}
+.tg .n{font-size:40px;font-weight:900;font-stretch:80%;margin:6px 0 10px}
+.tg li{list-style:none;padding:5px 0;border-top:1.5px solid currentColor;font-size:15px}
+@keyframes sw{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.note{margin-top:46px}.note a{border-bottom:2px solid var(--red);font-weight:700}
+@media(max-width:1000px){.tags{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.tags{grid-template-columns:1fr}}
+
+/* quotes */
+.q{background:var(--yel);border-block:2px solid var(--ink)}
+.qb{min-height:300px;position:relative;margin-top:40px}
+.qb blockquote{font-size:clamp(28px,4.4vw,60px);font-weight:800;font-stretch:78%;line-height:1.05;max-width:1000px;transition:.6s cubic-bezier(.2,.8,.2,1)}
+.qb.out blockquote,.qb.out .mono{opacity:0;transform:translateY(30px)}
+.qb .mono{margin-top:26px;display:block;transition:.6s}
+.dotsn{display:flex;gap:8px;margin-top:30px}
+.dotsn button{width:34px;height:8px;border:2px solid var(--ink);background:none;cursor:pointer}
+.dotsn button.on{background:var(--ink)}
+
+/* contact */
+.ct{background:var(--ink);color:var(--paper);overflow:hidden}
+.say{display:block;font-size:clamp(70px,16vw,240px);color:transparent;-webkit-text-stroke:2px var(--paper);transition:.4s;white-space:nowrap}
+.say:hover{color:var(--red);-webkit-text-stroke-color:var(--red);transform:skewX(-6deg) translateX(20px)}
+.ct .hd{display:block;margin:0 auto}.ct .wrap:not(.hd){display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px}
+.ci{display:grid;gap:10px;align-content:start;font-size:20px}
+form{display:grid;gap:14px}
+input,select,textarea{width:100%;background:none;border:0;border-bottom:2px solid var(--paper);color:var(--paper);padding:12px 0;font:400 17px 'DM Mono',monospace;border-radius:0;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--yel)}
+select option{color:#000}
+form .btn{border:2px solid var(--paper);justify-self:start;cursor:pointer;font-family:inherit;font-size:17px;color:var(--ink)}
+@media(max-width:860px){.ct .wrap{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#9a958b;padding:26px 0;border-top:1px solid #333}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:var(--paper)}
+.wa{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--yel);border:2px solid var(--ink);padding:10px 16px;box-shadow:4px 4px 0 var(--ink);transition:.2s}
+.wa:hover{transform:translate(4px,4px);box-shadow:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.rv{opacity:1;transform:none;animation:none}h1 .ch{transform:none}}
+/* archive */
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.flt button{font:inherit;border:2px solid var(--ink);background:none;padding:8px 16px;cursor:pointer;transition:.2s}
+.flt button:hover{transform:translateY(-3px);box-shadow:3px 3px 0 var(--ink)}
+.flt button.on{background:var(--ink);color:var(--paper)}
+.mas{columns:4 230px;column-gap:20px;margin-top:40px}
+.g{break-inside:avoid;margin-bottom:22px;background:#fff;border:6px solid #fff;box-shadow:6px 6px 0 var(--ink);position:relative;overflow:hidden;cursor:zoom-in;transform:rotate(var(--r,0deg));transition:transform .3s,box-shadow .3s;animation:pop .6s both}
+.g:nth-child(3n){--r:-1deg}.g:nth-child(4n+1){--r:1deg}.g:nth-child(5n){--r:-.5deg}
+.g:hover{transform:rotate(0) translateY(-6px);box-shadow:10px 10px 0 var(--red)}
+.g img{width:100%;height:auto;background:#ddd;min-height:120px}
+.g figcaption{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:8px 12px;transform:translateY(101%);transition:transform .3s}
+.g:hover figcaption{transform:none}
+.g.hide{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(20px)}}
+dialog{border:0;background:none;max-width:94vw;max-height:94vh;margin:auto;overflow:visible;text-align:center}
+dialog::backdrop{background:rgba(20,20,20,.9)}
+dialog img{max-width:92vw;max-height:80vh;border:8px solid #fff;box-shadow:12px 12px 0 var(--red);margin:auto}
+dialog p{color:var(--paper);margin-top:18px}
+.fine dialog,.fine dialog *{cursor:zoom-out!important}
+.ct .say{font-size:clamp(60px,14vw,220px)}
+/* print in motion */
+.print .wrap.pm{display:block;margin-top:100px}
+.pm h3{font-size:clamp(40px,6.4vw,92px);margin:10px 0 0}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:56px}
+.prt{position:relative;aspect-ratio:4/3;background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden;touch-action:pan-y;user-select:none;color:var(--ink);outline-offset:4px}
+.stage{position:absolute;inset:0}
+.lay{position:absolute;inset:0;overflow:hidden}
+.lay.proof{filter:grayscale(1) contrast(.82) brightness(1.12) sepia(.18)}
+.lay.col{clip-path:inset(0 calc(100% - var(--p) * 1%) 0 0)}
+.mv{position:absolute;inset:0}
+.mv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);pointer-events:none;-webkit-user-drag:none}
+.ht{position:absolute;inset:0;background:radial-gradient(circle,rgba(20,20,20,.6) 1.3px,transparent 1.9px) 0 0/7px 7px;mix-blend-mode:multiply;pointer-events:none}
+.prt[data-m=flt] .mv{animation:flt 5s ease-in-out infinite alternate}
+.prt[data-m=swing] .mv{transform-origin:50% 6%;animation:swing 4.6s ease-in-out infinite alternate}
+.prt[data-m=kb] .mv{animation:kb 14s ease-in-out infinite alternate;transform-origin:50% 40%}
+@keyframes flt{from{transform:scale(1.06) translateY(-1.4%)}to{transform:scale(1.06) translateY(1.4%)}}
+@keyframes swing{from{transform:scale(1.12) rotate(-1.8deg)}to{transform:scale(1.12) rotate(1.8deg)}}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.15) translate(-2%,1%)}}
+.steam{position:absolute;left:var(--x);top:16%;width:7%;height:26%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent);filter:blur(8px);opacity:0;animation:steam 4.2s ease-in infinite;animation-delay:var(--d)}
+@keyframes steam{0%{opacity:0;transform:translateY(40%) scaleX(.8)}30%{opacity:.85}100%{opacity:0;transform:translateY(-130%) translateX(25%) scaleX(1.7)}}
+.pin{position:absolute;left:65%;top:49%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.pin::before{content:"";position:absolute;inset:-12px;border:2px solid var(--red);border-radius:50%;animation:ping 1.8s ease-out infinite}
+.pin span{position:absolute;left:26px;top:-8px;white-space:nowrap;background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:2px 8px}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.sq{position:absolute;top:0;bottom:0;left:clamp(26px,calc(var(--p) * 1%),calc(100% - 26px));width:0;z-index:5;pointer-events:none}
+.sq::before{content:"";position:absolute;top:0;bottom:0;left:-4px;width:8px;background:var(--yel);border-inline:2px solid var(--ink)}
+.sq::after{content:"\2194";position:absolute;top:50%;left:-25px;width:50px;height:50px;margin-top:-25px;border:2px solid var(--ink);border-radius:50%;background:var(--yel);display:grid;place-items:center;font:700 22px 'DM Mono',monospace;box-shadow:3px 3px 0 var(--ink);transition:transform .2s}
+.prt.drag .sq::after{transform:scale(1.18)}
+.prt{cursor:ew-resize}
+.prt figcaption{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:var(--paper);padding:9px 14px;display:flex;justify-content:space-between;gap:10px}
+.prt figcaption b{color:var(--red);margin-right:10px}.prt figcaption em{font-style:normal;color:var(--yel)}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}.prt figcaption em{display:none}}
+</style>
+</head>
+<body>
+<div class="pre" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="big">MolTech</b></div>
+<div class="cur" aria-hidden="true"><i></i></div>
+
+<header><div class="wrap"><nav>
+  <a href="#top" class="logo" aria-label="MolTech Creatives"><img src="images/moltech-creatives-logo.png" alt="MolTech Creatives"></a>
+  <ul class="mono"><li><a href="#services">Services</a></li><li><a href="#print">Print</a></li><li><a href="#work">Work</a></li><li><a href="#gallery">Archive</a></li><li><a href="#websites">Websites</a></li><li><a href="about.html">About</a></li></ul>
+  <a class="pill mono" href="#contact">Let's talk</a>
+</nav></div></header>
+
+<main id="top">
+<section class="hero"><div class="dots"></div><div class="wrap">
+  <div>
+    <h1 class="big" id="h1">
+      <span class="ln"><span class="sp">Make it.</span></span>
+      <span class="ln"><span class="sp">Print it.</span></span>
+      <span class="ln mv"><span class="sp">Move it.</span></span>
+    </h1>
+    <p class="sub">MolTech Creatives is a design, print, web and motion studio in Nairobi. Posters that stop traffic, websites that sell, and video that moves people.</p>
+    <div class="cta"><a class="btn" href="#contact">Start a project</a><a class="btn alt" href="#work">See the work</a></div>
+  </div>
+  <div class="pile" id="pile">
+    <svg class="badge" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="63"/><defs><path id="c" d="M65,65 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#c">Design · Print · Web · Motion · </textPath></text></svg>
+    <div class="pp" style="left:0;top:40px;--r:-7deg;--c:#d9372f"><img src="images/work/vibe-and-paint.jpg" alt="Vibe and Paint design"></div>
+    <div class="pp" style="left:42%;top:0;--r:5deg;--c:#2447e8"><img src="images/work/safari-rally.jpg" alt="Safari Rally poster"></div>
+    <div class="pp" style="left:8%;top:250px;--r:3deg;--c:#ffd23f"><img src="images/work/happy-new-month-march.jpg" alt="Social media flyer"></div>
+    <div class="pp" style="left:50%;top:290px;--r:-5deg;--c:#00b7e8"><img src="images/work/bomachoge-leader.jpg" alt="Campaign poster"></div>
+    <span class="hint mono">Drag the posters</span>
+  </div>
+</div></section>
+
+<div class="mqw" aria-hidden="true"><div class="mq"><div class="big">
+  <span>Posters</span><span>Flyers</span><span>Banners</span><span>Branding</span><span>Websites</span><span>Motion</span><span>Social</span>
+  <span>Posters</span><span>Flyers</span><span>Banners</span><span>Branding</span><span>Websites</span><span>Motion</span><span>Social</span>
+</div></div></div>
+
+<section id="services"><div class="wrap">
+  <h2 class="big rv">What we <span class="k">make</span></h2>
+  <div class="rows">
+    <a class="row" style="--c:var(--red)" href="services/graphics-design.html"><span class="mono">01</span><h3>Graphic Design</h3><span class="mono">Logos / Posters / Reports</span><b>+</b></a>
+    <a class="row" style="--c:var(--blue)" href="#print"><span class="mono">02</span><h3>Print</h3><span class="mono">Flyers / Banners / Cards</span><b>+</b></a>
+    <a class="row" style="--c:var(--ink)" href="services/web-design.html"><span class="mono">03</span><h3>Web & Apps</h3><span class="mono">Design / Code / Launch</span><b>+</b></a>
+    <a class="row" style="--c:var(--yel);--cc:var(--ink)" href="services/digital-marketing.html"><span class="mono">04</span><h3>Social Media</h3><span class="mono">Content / Community</span><b>+</b></a>
+    <a class="row" style="--c:var(--mg)" href="services/video-editing.html"><span class="mono">05</span><h3>Video & Motion</h3><span class="mono">Edit / Animate / Grade</span><b>+</b></a>
+  </div>
+</div></section>
+
+<section id="print" class="print"><div class="wrap">
+  <div>
+    <h2 class="big rv">Designed here.<br><span style="color:var(--yel)">Printed here.</span></h2>
+    <p style="max-width:460px;margin-top:20px;font-size:19px">One team for the artwork and the print run. Fewer hand-offs, fewer surprises, and materials that arrive ready to use.</p>
+    <div class="stk">
+      <span style="--r:-3deg">Posters</span><span style="--r:2deg">Flyers</span><span style="--r:-1deg">Banners & roll-ups</span><span style="--r:3deg">Business cards</span><span style="--r:-2deg">Brochures</span><span style="--r:1deg">Stickers</span><span style="--r:-3deg">Merch</span>
+    </div>
+    <div class="flow mono"><div>01 Brief</div><div>02 Design</div><div>03 Print</div><div>04 Deliver</div></div>
+    <a class="btn" style="margin-top:30px" href="https://wa.me/254714567069?text=I%20need%20a%20print%20quote">Get a print quote</a>
+  </div>
+  <div class="cmyk rv" id="cmyk"><i></i><i></i><i></i><i></i><span class="mono">C · M · Y · K</span></div>
+</div>
+<div class="wrap pm">
+  <span class="mono">Print in motion</span>
+  <h3 class="big rv">Drag the squeegee.<br><span style="color:var(--yel)">Pull the print.</span></h3>
+  <div class="pgrid">
+<figure class="prt" data-m="flt" tabindex="0" style="--p:0;--op:50% 40%" aria-label="Jetsburg Hoodie: drag to reveal the print"><div class="stage"><div class="lay col"><div class="mv"><img loading="lazy" src="images/work/jetsburg-hoodie.jpg" alt="Jetsburg Hoodie"></div></div></div><i class="sq" aria-hidden="true"></i><figcaption class="mono"><span><b>01</b>Jetsburg Hoodie</span><em>Drag the squeegee</em></figcaption></figure>
+<figure class="prt" data-m="swing" tabindex="0" style="--p:0;--op:50% 50%" aria-label="Jetsburg Tote: drag to reveal the print"><div class="stage"><div class="lay col"><div class="mv"><img loading="lazy" src="images/work/jetsburg-tote.jpg" alt="Jetsburg Tote"></div></div></div><i class="sq" aria-hidden="true"></i><figcaption class="mono"><span><b>02</b>Jetsburg Tote</span><em>Drag the squeegee</em></figcaption></figure>
+<figure class="prt" data-m="kb" tabindex="0" style="--p:0;--op:56% 50%" aria-label="Jimnizzo Mug: drag to reveal the print"><div class="stage"><div class="lay col"><div class="mv"><img loading="lazy" src="images/work/jimnizzo-mug.jpg" alt="Jimnizzo Mug"><i class="steam" style="--x:50%;--d:0s"></i><i class="steam" style="--x:56%;--d:1.4s"></i><i class="steam" style="--x:61%;--d:2.7s"></i></div></div></div><i class="sq" aria-hidden="true"></i><figcaption class="mono"><span><b>03</b>Jimnizzo Mug</span><em>Drag the squeegee</em></figcaption></figure>
+<figure class="prt" data-m="kb" tabindex="0" style="--p:0;--op:50% 30%" aria-label="ni-chore Streetwear: drag to reveal the print"><div class="stage"><div class="lay col"><div class="mv"><img loading="lazy" src="images/work/nichore-streetwear.jpg" alt="ni-chore Streetwear"><i class="pin"><span class="mono">Chest print</span></i></div></div></div><i class="sq" aria-hidden="true"></i><figcaption class="mono"><span><b>04</b>ni-chore Streetwear</span><em>Drag the squeegee</em></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="work" class="hs"><div class="hsi"><div class="track">
+  <div class="intro"><h2 class="big">Selected <span class="k">work</span></h2><p class="mono">Keep scrolling <span class="arr">→</span></p></div>
+  <figure class="w" style="--r:-2deg;--c:#d9372f"><img loading="lazy" src="images/work/safari-rally.jpg" alt="WRC Safari Rally Package"><figcaption class="mono">01 / WRC Safari Rally Package</figcaption></figure>
+  <figure class="w" style="--r:2deg;--c:#ffd23f"><img loading="lazy" src="images/work/save-the-date.jpg" alt="Save the Date"><figcaption class="mono">02 / Save the Date</figcaption></figure>
+  <figure class="w" style="--r:-1deg;--c:#2447e8"><img loading="lazy" src="images/work/bagaka-calendar.jpg" alt="2027 Wall Calendar"><figcaption class="mono">03 / 2027 Wall Calendar</figcaption></figure>
+  <figure class="w" style="--r:3deg;--c:#e6007e"><img loading="lazy" src="images/work/vibe-and-paint.jpg" alt="Vibe and Paint"><figcaption class="mono">04 / Vibe and Paint</figcaption></figure>
+  <figure class="w" style="--r:-3deg;--c:#00b7e8"><img loading="lazy" src="images/work/jimnizzo-logo.jpg" alt="Jimnizzo Logo"><figcaption class="mono">05 / Jimnizzo Logo</figcaption></figure>
+  <figure class="w" style="--r:1deg;--c:#141414"><img loading="lazy" src="images/work/end-of-year-party.jpg" alt="End of Year Party"><figcaption class="mono">06 / End of Year Party</figcaption></figure>
+  <figure class="w" style="--r:-2deg;--c:#d9372f"><img loading="lazy" src="images/work/womens-day.jpg" alt="International Women's Day"><figcaption class="mono">07 / International Women's Day</figcaption></figure>
+  <figure class="w" style="--r:2deg;--c:#ffd23f"><img loading="lazy" src="images/work/nichore-merch.jpg" alt="ni-chore Merchandise"><figcaption class="mono">08 / ni-chore Merchandise</figcaption></figure>
+  </div><div class="prog" id="prog"></div></div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2 class="big rv">The <span class="k">archive</span></h2>
+  <div class="flt mono"><button class="on" data-f="all">All</button><button data-f="events">Events</button><button data-f="campaigns">Campaigns</button><button data-f="social">Social</button><button data-f="print">Print & Merch</button><button data-f="brand">Branding</button><button data-f="web">Web</button></div>
+  <div class="mas">
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/safari-rally.jpg" alt="WRC Safari Rally Package"><figcaption class="mono">WRC Safari Rally Package</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/vibe-and-paint.jpg" alt="Vibe and Paint"><figcaption class="mono">Vibe and Paint</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/mt-longonot.jpg" alt="Mt. Longonot Hike"><figcaption class="mono">Mt. Longonot Hike</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/malindi-summertime.jpg" alt="Malindi Summertime"><figcaption class="mono">Malindi Summertime</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/nature-trail-walk.jpg" alt="Nature Trail Walk"><figcaption class="mono">Nature Trail Walk</figcaption></figure>
+<figure class="g" data-c="events" data-hd="images/work/hd/end-of-year-party.jpg"><img loading="lazy" src="images/work/end-of-year-party.jpg" alt="End of Year Party"><figcaption class="mono">End of Year Party</figcaption></figure>
+<figure class="g" data-c="events" data-hd="images/work/hd/homecoming-tournament.jpg"><img loading="lazy" src="images/work/homecoming-tournament.jpg" alt="Homecoming Tournament"><figcaption class="mono">Homecoming Tournament</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/graduation-invite.jpg" alt="Graduation Invitation"><figcaption class="mono">Graduation Invitation</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/prayer-session.jpg" alt="Prayer Session"><figcaption class="mono">Prayer Session</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/prayer-service.jpg" alt="Prayer Service"><figcaption class="mono">Prayer Service</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/associate-sabbath.jpg" alt="Associate Sabbath"><figcaption class="mono">Associate Sabbath</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/save-the-date.jpg" alt="Save the Date"><figcaption class="mono">Save the Date</figcaption></figure>
+<figure class="g" data-c="events" ><img loading="lazy" src="images/work/mazingira-day.jpg" alt="Mazingira Day"><figcaption class="mono">Mazingira Day</figcaption></figure>
+<figure class="g" data-c="campaigns" ><img loading="lazy" src="images/work/vote-momanyi.jpg" alt="Voter Registration Drive"><figcaption class="mono">Voter Registration Drive</figcaption></figure>
+<figure class="g" data-c="campaigns" ><img loading="lazy" src="images/work/starehe-2027.jpg" alt="Aspiring Leader, Starehe"><figcaption class="mono">Aspiring Leader, Starehe</figcaption></figure>
+<figure class="g" data-c="campaigns" ><img loading="lazy" src="images/work/bomachoge-leader.jpg" alt="Aspiring Leader, Bomachoge"><figcaption class="mono">Aspiring Leader, Bomachoge</figcaption></figure>
+<figure class="g" data-c="campaigns" ><img loading="lazy" src="images/work/bobasi-obanyi.jpg" alt="Bobasi Campaign"><figcaption class="mono">Bobasi Campaign</figcaption></figure>
+<figure class="g" data-c="campaigns" ><img loading="lazy" src="images/work/kcse-congrats.jpg" alt="KCSE Congratulations"><figcaption class="mono">KCSE Congratulations</figcaption></figure>
+<figure class="g" data-c="campaigns" ><img loading="lazy" src="images/work/phd-congrats.jpg" alt="PhD Congratulations"><figcaption class="mono">PhD Congratulations</figcaption></figure>
+<figure class="g" data-c="campaigns" ><img loading="lazy" src="images/work/phd-congrats-2.jpg" alt="PhD Congratulations II"><figcaption class="mono">PhD Congratulations II</figcaption></figure>
+<figure class="g" data-c="social" data-hd="images/work/hd/happy-new-month-march.jpg"><img loading="lazy" src="images/work/happy-new-month-march.jpg" alt="Happy New Month"><figcaption class="mono">Happy New Month</figcaption></figure>
+<figure class="g" data-c="social" ><img loading="lazy" src="images/work/new-month-feb.jpg" alt="New Month Greeting"><figcaption class="mono">New Month Greeting</figcaption></figure>
+<figure class="g" data-c="social" ><img loading="lazy" src="images/work/new-month-feb-2.jpg" alt="New Month Greeting II"><figcaption class="mono">New Month Greeting II</figcaption></figure>
+<figure class="g" data-c="social" ><img loading="lazy" src="images/work/new-month-omochokoro.jpg" alt="New Month, February"><figcaption class="mono">New Month, February</figcaption></figure>
+<figure class="g" data-c="social" ><img loading="lazy" src="images/work/womens-day.jpg" alt="International Women's Day"><figcaption class="mono">International Women's Day</figcaption></figure>
+<figure class="g" data-c="social" ><img loading="lazy" src="images/work/easter.jpg" alt="Easter Greeting"><figcaption class="mono">Easter Greeting</figcaption></figure>
+<figure class="g" data-c="social" ><img loading="lazy" src="images/work/birthday.jpg" alt="Birthday Post"><figcaption class="mono">Birthday Post</figcaption></figure>
+<figure class="g" data-c="social" ><img loading="lazy" src="images/work/gic-report.jpg" alt="Party Expenditure Report"><figcaption class="mono">Party Expenditure Report</figcaption></figure>
+<figure class="g" data-c="print" data-hd="images/work/hd/bagaka-calendar.jpg"><img loading="lazy" src="images/work/bagaka-calendar.jpg" alt="2027 Wall Calendar"><figcaption class="mono">2027 Wall Calendar</figcaption></figure>
+<figure class="g" data-c="print" data-hd="images/work/hd/omochokoro-calendar.jpg"><img loading="lazy" src="images/work/omochokoro-calendar.jpg" alt="2027 Campaign Calendar"><figcaption class="mono">2027 Campaign Calendar</figcaption></figure>
+<figure class="g" data-c="print" data-hd="images/work/hd/maubi-calendar.jpg"><img loading="lazy" src="images/work/maubi-calendar.jpg" alt="2027 Calendar"><figcaption class="mono">2027 Calendar</figcaption></figure>
+<figure class="g" data-c="print" data-hd="images/work/hd/certificate.jpg"><img loading="lazy" src="images/work/certificate.jpg" alt="Certificate of Appreciation"><figcaption class="mono">Certificate of Appreciation</figcaption></figure>
+<figure class="g" data-c="print" ><img loading="lazy" src="images/work/jimnizzo-cap.jpg" alt="Branded Cap"><figcaption class="mono">Branded Cap</figcaption></figure>
+<figure class="g" data-c="print" ><img loading="lazy" src="images/work/jimnizzo-hoodie.jpg" alt="Branded Hoodie"><figcaption class="mono">Branded Hoodie</figcaption></figure>
+<figure class="g" data-c="print" ><img loading="lazy" src="images/work/jimnizzo-hoodie-back.jpg" alt="Hoodie, Back Print"><figcaption class="mono">Hoodie, Back Print</figcaption></figure>
+<figure class="g" data-c="print" data-hd="images/work/hd/billboard.jpg"><img loading="lazy" src="images/work/billboard.jpg" alt="Billboard Mockup"><figcaption class="mono">Billboard Mockup</figcaption></figure>
+<figure class="g" data-c="print" data-hd="images/work/hd/business-card.jpg"><img loading="lazy" src="images/work/business-card.jpg" alt="Business Card"><figcaption class="mono">Business Card</figcaption></figure>
+<figure class="g" data-c="print" ><img loading="lazy" src="images/work/jetsburg-hoodie.jpg" alt="Jetsburg Hoodie"><figcaption class="mono">Jetsburg Hoodie</figcaption></figure>
+<figure class="g" data-c="print" ><img loading="lazy" src="images/work/jetsburg-tote.jpg" alt="Jetsburg Tote Bag"><figcaption class="mono">Jetsburg Tote Bag</figcaption></figure>
+<figure class="g" data-c="print" ><img loading="lazy" src="images/work/jimnizzo-mug.jpg" alt="Jimnizzo Mug"><figcaption class="mono">Jimnizzo Mug</figcaption></figure>
+<figure class="g" data-c="print" ><img loading="lazy" src="images/work/nichore-streetwear.jpg" alt="ni-chore Streetwear"><figcaption class="mono">ni-chore Streetwear</figcaption></figure>
+<figure class="g" data-c="brand" data-hd="images/work/hd/jimnizzo-logo.jpg"><img loading="lazy" src="images/work/jimnizzo-logo.jpg" alt="Jimnizzo Logo"><figcaption class="mono">Jimnizzo Logo</figcaption></figure>
+<figure class="g" data-c="brand" ><img loading="lazy" src="images/work/jimnizzo-pattern.jpg" alt="Jimnizzo Pattern"><figcaption class="mono">Jimnizzo Pattern</figcaption></figure>
+<figure class="g" data-c="brand" ><img loading="lazy" src="images/work/fortis-logo.jpg" alt="Fortis Logo"><figcaption class="mono">Fortis Logo</figcaption></figure>
+<figure class="g" data-c="brand" data-hd="images/work/hd/titan-logo.jpg"><img loading="lazy" src="images/work/titan-logo.jpg" alt="Titan Canine Academy"><figcaption class="mono">Titan Canine Academy</figcaption></figure>
+<figure class="g" data-c="brand" ><img loading="lazy" src="images/work/nichore-merch.jpg" alt="ni-chore Merchandise"><figcaption class="mono">ni-chore Merchandise</figcaption></figure>
+<figure class="g" data-c="brand" ><img loading="lazy" src="images/work/nichore-stationery.jpg" alt="ni-chore Stationery"><figcaption class="mono">ni-chore Stationery</figcaption></figure>
+<figure class="g" data-c="web" ><img loading="lazy" src="images/work/bagaka-web.jpg" alt="Constituency Website"><figcaption class="mono">Constituency Website</figcaption></figure>
+<figure class="g" data-c="web" ><img loading="lazy" src="images/work/delvin-web.jpg" alt="Online Shoe Store"><figcaption class="mono">Online Shoe Store</figcaption></figure>
+  </div>
+</div></section>
+<dialog id="lb"><img alt=""><p class="mono"></p></dialog>
+
+<section id="websites"><div class="wrap">
+  <h2 class="big rv">Websites, <span class="k">priced</span><br>on the tag</h2>
+  <div class="tags">
+    <div class="tg" style="--c:var(--yel);--d:0s"><h3>Portfolio</h3><div class="n">KSH 20,000</div><ul><li>Free domain</li><li>Project showcase</li><li>1 month support</li></ul></div>
+    <div class="tg" style="--c:var(--red);--tc:#fff;--d:-1.2s"><h3>Business</h3><div class="n">KSH 25,000</div><ul><li>Up to 10 pages</li><li>Blog + advanced SEO</li><li>3 months support</li></ul></div>
+    <div class="tg" style="--c:var(--cy);--d:-2.4s"><h3>Hotel & Food</h3><div class="n">KSH 28,000</div><ul><li>Menu or rooms</li><li>Online booking</li><li>3 months support</li></ul></div>
+    <div class="tg" style="--c:var(--ink);--tc:var(--paper);--d:-3.4s"><h3>E-commerce</h3><div class="n">KSH 60,000</div><ul><li>Unlimited products</li><li>Payments + orders</li><li>6 months support</li></ul></div>
+  </div>
+  <p class="note">School, clinic, real estate, tours, news, or a redesign from KSH 20,000? <a href="https://wa.me/254714567069?text=I%20want%20to%20order%20a%20website">Ask on WhatsApp</a></p>
+</div></section>
+
+<section class="q"><div class="wrap">
+  <span class="mono">What clients say</span>
+  <div class="qb" id="qb"><blockquote id="qt"></blockquote><span class="mono" id="qa"></span></div>
+  <div class="dotsn" id="qd"></div>
+</div></section>
+
+<section id="contact" class="ct"><div class="wrap hd"><span class="mono">Got a project?</span>
+  <a class="say big" href="https://wa.me/254714567069?text=Hello%20Moltech,%20I%20would%20like%20to%20discuss%20a%20project%20with%20you.">Say hello</a>
+</div>
+<div class="wrap">
+  <div class="ci"><a href="tel:+254714567069">+254 714 567 069</a><a href="mailto:moltechdesigns@gmail.com">moltechdesigns@gmail.com</a><span>Nairobi, Kenya</span>
+  <span class="mono" style="margin-top:14px"><a href="https://www.instagram.com/moltechdesigns/">Instagram</a> / <a href="https://www.tiktok.com/@moltechdesigns">TikTok</a> / <a href="https://www.facebook.com/moltechDesigns">Facebook</a></span></div>
+  <form id="f">
+    <input name="n" placeholder="Your name" required>
+    <input name="p" type="tel" placeholder="Phone">
+    <select name="s"><option>Graphic Design</option><option>Print</option><option>Web Design & Development</option><option>Social Media</option><option>Video & Motion</option></select>
+    <textarea name="d" rows="3" placeholder="Tell us about the project"></textarea>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span class="mono">© <span id="y">2026</span> MolTech Creatives</span><span class="mono"><a href="privacy-policy.html">Privacy</a> / <a href="terms-of-service.html">Terms</a></span></div></footer>
+<a class="wa mono" href="https://wa.me/254714567069">Chat on WhatsApp</a>
+
+<script>
+var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
+$('#y').textContent=new Date().getFullYear();
+var fine=matchMedia('(pointer:fine)').matches;if(fine)document.documentElement.classList.add('fine');
+
+// split headline into letters
+var n=0;$$('.sp').forEach(function(s){var t=s.textContent;s.textContent='';t.split('').forEach(function(c){var e=document.createElement('span');e.className='ch';e.style.setProperty('--i',n++);e.textContent=c===' '?'\u00a0':c;s.appendChild(e)})});
+
+// ink misregistration follows the pointer
+var h1=$('#h1');document.addEventListener('mousemove',function(e){h1.style.setProperty('--dx',((e.clientX/innerWidth)-.5)*22);h1.style.setProperty('--dy',((e.clientY/innerHeight)-.5)*14)});
+
+// drag the poster pile
+var z=10;$$('.pp').forEach(function(p){p.addEventListener('pointerdown',function(e){
+  p.setPointerCapture(e.pointerId);p.style.zIndex=++z;p.classList.add('drag');
+  var sx=e.clientX-p.offsetLeft,sy=e.clientY-p.offsetTop;
+  p.onpointermove=function(e){p.style.left=e.clientX-sx+'px';p.style.top=e.clientY-sy+'px'};
+  p.onpointerup=function(){p.classList.remove('drag');p.onpointermove=null;p.style.setProperty('--r',(Math.random()*12-6).toFixed(1)+'deg')};
+})});
+
+// cursor, marquee skew, horizontal scroll
+var cur=$('.cur'),mx=0,my=0,cx=0,cy=0,last=scrollY,sk=0,mq=$('.mq');
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+document.addEventListener('mouseover',function(e){cur.classList.toggle('on',!!e.target.closest('a,button,.pp,.w,.g,.prt,input,select,textarea'))});
+var hs=$('.hs'),tr=$('.track'),pg=$('#prog');
+function hzSize(){if(innerWidth<800){hs.style.height='';tr.style.transform='';return}hs.style.height=(tr.offsetWidth-innerWidth+innerHeight)+'px'}
+function hz(){if(innerWidth<800)return;var r=hs.getBoundingClientRect(),m=hs.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/m));tr.style.transform='translateX('+(-p*(tr.offsetWidth-innerWidth))+'px)';pg.style.transform='scaleX('+p+')'}
+addEventListener('resize',function(){hzSize();hz()});addEventListener('load',function(){hzSize();hz()});$$('.w img').forEach(function(i){i.addEventListener('load',function(){hzSize();hz()})});hzSize();
+addEventListener('scroll',hz,{passive:true});
+(function loop(){
+  cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform='translate('+cx+'px,'+cy+'px)';
+  var v=scrollY-last;last=scrollY;sk+=(Math.max(-10,Math.min(10,v*.5))-sk)*.1;mq.style.transform='skewX('+(-sk)+'deg)';
+  requestAnimationFrame(loop)})();
+
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:0,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(function(e){io.observe(e)});
+
+// quotes
+var Q=[["The Safari Rally poster was stunning. It captured the adventure perfectly and got incredible engagement.","JORBurg Adventures / CEO"],["Our shoe business has grown tremendously thanks to MolTech's graphics and promotional designs.","Delvin Kicks / Shoe Seller"],["MolTech manages our social media. Our following has grown and engagement is through the roof.","Gusii Reports / CEO"],["They built a professional website for my constituency that helps us connect with our people.","MCA Masige West / Political Leader"],["The posters MolTech makes for our NGO are always professional and impactful.","Gusii Impact Center / NGO"],["Kazi safi bro. I like the poster. You'll be doing more of such for me.","Jason / Aspiring Leader"]];
+var qb=$('#qb'),qt=$('#qt'),qa=$('#qa'),qd=$('#qd'),qi=0,tm;
+Q.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Quote '+(i+1));b.onclick=function(){show(i)};qd.appendChild(b)});
+function show(i){clearTimeout(tm);qb.classList.add('out');setTimeout(function(){qi=i;qt.textContent='\u201c'+Q[i][0]+'\u201d';qa.textContent=Q[i][1];$$('button',qd).forEach(function(b,j){b.classList.toggle('on',j===i)});qb.classList.remove('out')},500);tm=setTimeout(function(){show((i+1)%Q.length)},6500)}
+show(0);
+
+
+// archive filter + lightbox
+var fb=$$('.flt button'),gs=$$('.g'),lb=$('#lb');
+fb.forEach(function(b){b.onclick=function(){fb.forEach(function(x){x.classList.remove('on')});b.classList.add('on');var i=0;gs.forEach(function(g){var show=b.dataset.f==='all'||g.dataset.c===b.dataset.f;g.classList.toggle('hide',!show);if(show){g.style.animation='none';g.offsetHeight;g.style.animation='pop .5s '+(i++*30)+'ms both'}})}});
+gs.forEach(function(g){g.onclick=function(){var im=$('img',g);$('img',lb).src=g.dataset.hd||im.src;$('img',lb).alt=im.alt;$('p',lb).textContent=im.alt;lb.showModal()}});
+lb.onclick=function(){lb.close()};
+
+// print in motion: squeegee reveal
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var pio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target._go();pio.unobserve(x.target)}})},{threshold:.3});
+$$('.prt').forEach(function(f,idx){
+  var st=$('.stage',f),col=$('.lay',st),pr=col.cloneNode(true),ht=document.createElement('div'),p=0,touched=false;
+  pr.classList.remove('col');pr.classList.add('proof');pr.setAttribute('aria-hidden','true');ht.className='ht';
+  st.insertBefore(pr,col);st.insertBefore(ht,col);
+  function set(v){p=Math.max(0,Math.min(100,v));f.style.setProperty('--p',p)}
+  function move(e){var r=f.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+  f._go=function(){if(calm){set(100);return}var t0=null,d=1800+idx*180;(function step(t){if(touched)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/d);set(100*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(performance.now())};
+  f.addEventListener('pointerdown',function(e){touched=true;f.setPointerCapture(e.pointerId);f.classList.add('drag');move(e);f.onpointermove=move});
+  f.onpointerup=f.onpointercancel=function(){f.classList.remove('drag');f.onpointermove=null};
+  f.onkeydown=function(e){if(e.key==='ArrowRight'){touched=true;set(p+8)}if(e.key==='ArrowLeft'){touched=true;set(p-8)}};
+  pio.observe(f)});
+
+// contact form to WhatsApp
+$('#f').onsubmit=function(e){e.preventDefault();var d=new FormData(e.target);
+  window.open('https://wa.me/254714567069?text='+encodeURIComponent('Hello Moltech, I am '+d.get('n')+'. I am interested in '+d.get('s')+'. '+d.get('d')+' (Phone: '+d.get('p')+')'),'_blank')};
+</script>
+</body>
+</html>
